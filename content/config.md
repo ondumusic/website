@@ -60,6 +60,18 @@ stream or download, for example to save mobile data. Transcoding uses `ffmpeg`.
 | `ONDU_TRANSCODE_MAX_CONCURRENCY` | `3` | How many transcodes can run at the same time. |
 | `ONDU_TRANSCODE_QUEUE_SIZE` | `10` | How many transcode requests can wait in line for a free slot. |
 
+## Background work
+
+Scanning your library, measuring loudness and preparing artwork happen in the background. They
+mostly wait on `ffmpeg` and your disk, so lower these on a small server or slow network storage,
+and raise them if there's CPU and disk to spare.
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `ONDU_SCAN_MAX_CONCURRENCY` | `5` | How many files a library scan reads at the same time. |
+| `ONDU_LOUDNESS_MAX_CONCURRENCY` | `2` | How many tracks have their loudness measured at the same time. |
+| `ONDU_ARTWORK_MAX_CONCURRENCY` | `2` | How many albums have their artwork found and resized at the same time. |
+
 ## Everything in `/data`
 
 With the Docker image's defaults, the database, artwork and transcode cache all live under
